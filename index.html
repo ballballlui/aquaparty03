@@ -120,7 +120,6 @@
   <!-- 置頂導覽列 -->
   <header class="sticky top-0 z-40 bg-abyss/90 backdrop-blur-md border-b border-gold/25 px-3 py-2.5">
     <div class="max-w-lg mx-auto flex items-center justify-between gap-1.5">
-      <!-- 左側：返回官網 + 玩法說明按鈕 -->
       <div class="flex items-center gap-1.5">
         <a href="https://www.aqua-bark.com" target="_blank" rel="noopener noreferrer"
            class="inline-flex items-center gap-1 text-xs text-gold-light hover:text-gold transition px-2.5 py-1.5 rounded-full border border-gold/30 bg-deepsea/80">
@@ -137,13 +136,11 @@
         </button>
       </div>
 
-      <!-- 中央品牌標識 -->
       <div class="flex flex-col items-center">
         <span class="font-serifDisplay text-xs sm:text-sm tracking-[0.18em] text-gold font-bold">AQUA BARK 海櫞</span>
         <span id="routeBadge" class="text-[10px] tracking-widest text-gold-light/60 font-mono">/aquaparty03</span>
       </div>
 
-      <!-- 右側：三語切換 & 靜音鍵 -->
       <div class="flex items-center gap-1.5">
         <div class="flex rounded-full bg-deepsea border border-gold/30 p-0.5 text-[11px] font-medium">
           <button onclick="setLanguage('tc')" id="lang-tc" class="px-2 py-1 rounded-full transition">繁</button>
@@ -163,7 +160,7 @@
     </div>
   </header>
 
-  <!-- ==================== 獨立玩法說明頁面 (Modal / Overlay Page) ==================== -->
+  <!-- ==================== 獨立玩法說明頁面 ==================== -->
   <div id="rulesModal" class="hidden fixed inset-0 z-50 bg-abyss/95 backdrop-blur-lg overflow-y-auto px-4 py-6">
     <div class="max-w-lg mx-auto space-y-4">
       <div class="flex items-center justify-between border-b border-gold/30 pb-3">
@@ -186,7 +183,7 @@
           <h3 class="font-bold text-gold text-base mb-1" data-i18n="rule2Heading">2. 開局設定</h3>
           <ul class="list-disc pl-5 space-y-1 text-slate-300">
             <li data-i18n="rule2Item1">選擇 3 至 15 位玩家，輸入玩家姓名或一鍵自動生成編號。</li>
-            <li data-i18n="rule2Item2">自由挑選專屬題庫主題（派對、戀愛八卦、常識、兒童、學術易/難、英文），亦可選擇「隨機主題」混合挑戰！</li>
+            <li data-i18n="rule2Item2">自由挑選專屬題庫主題（派對題、戀愛題、八卦題、腦筋急轉彎題、英文題），亦可選擇「隨機主題」混合挑戰！</li>
           </ul>
         </div>
 
@@ -194,7 +191,7 @@
           <h3 class="font-bold text-gold text-base mb-1" data-i18n="rule3Heading">3. 回合流程（每人輪流 3 次）</h3>
           <ol class="list-decimal pl-5 space-y-1.5 text-slate-300">
             <li data-i18n="rule3Item1">整局遊戲共進行 3 個大回合，每位玩家在整場遊戲中會輪流挑戰 3 次。</li>
-            <li data-i18n="rule3Item2">輪到該玩家時，畫面會隱藏題目。準備好後按下「開始計時」，題目才會顯示並立即啟動 5.0 秒倒數！</li>
+            <li data-i18n="rule3Item2">輪到該玩家時，畫面會隱藏題目。準備好後按下「開始」，題目才會顯示並立即啟動 5.0 秒倒數！</li>
             <li data-i18n="rule3Item3">玩家必須在 5 秒內完整說出 3 個符合題意的答案，並由旁人或自己立即按下「過關（+1分）」。</li>
             <li data-i18n="rule3Item4">若 5 秒時間到仍未答完，或按下「過唔到關」，該題作廢不計分，自動交棒給下一位玩家。</li>
           </ol>
@@ -259,7 +256,6 @@
           </button>
         </div>
 
-        <!-- 快捷人數按鈕 -->
         <div class="grid grid-cols-5 gap-1.5 mt-3">
           <button onclick="setPlayerCount(3)" class="count-pill py-1.5 rounded-lg text-xs border border-gold/25 bg-deepsea/60 text-slate-300 hover:border-gold">3</button>
           <button onclick="setPlayerCount(6)" class="count-pill py-1.5 rounded-lg text-xs border border-gold/25 bg-deepsea/60 text-slate-300 hover:border-gold">6</button>
@@ -285,12 +281,10 @@
           </button>
         </div>
 
-        <div id="playerInputsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-56 overflow-y-auto pr-1">
-          <!-- 動態產生玩家輸入框 -->
-        </div>
+        <div id="playerInputsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-56 overflow-y-auto pr-1"></div>
       </div>
 
-      <!-- 步驟 3：選擇遊戲主題（不顯示題數） -->
+      <!-- 步驟 3：選擇遊戲主題 -->
       <div class="glass-gold-card rounded-2xl p-4 sm:p-5">
         <div class="flex items-center justify-between mb-3">
           <div class="flex items-center gap-2">
@@ -299,9 +293,7 @@
           </div>
         </div>
 
-        <div id="topicGrid" class="grid grid-cols-2 gap-2.5">
-          <!-- 由 JS 渲染 7 個主題 + 隨機主題 -->
-        </div>
+        <div id="topicGrid" class="grid grid-cols-2 gap-2.5"></div>
       </div>
 
       <!-- 開始遊戲按鈕 -->
@@ -316,7 +308,6 @@
     <!-- ==================== 畫面二：五秒定律對戰主畫面 ==================== -->
     <section id="gameScreen" class="hidden flex-1 flex flex-col justify-between space-y-4">
 
-      <!-- 頂部狀態列：當前主題 + 總進度 + 修改設定 -->
       <div class="flex items-center justify-between glass-gold-card rounded-xl px-3.5 py-2.5">
         <div class="flex items-center gap-2 flex-wrap">
           <span id="activeTopicBadge" class="font-bold text-xs text-gold-light px-2.5 py-0.5 rounded-full bg-gold/15 border border-gold/40">
@@ -331,12 +322,8 @@
         </button>
       </div>
 
-      <!-- 即時迷你計分條 -->
-      <div id="liveScoreStrip" class="flex gap-2 overflow-x-auto pb-1">
-        <!-- 動態顯示玩家即時分數 -->
-      </div>
+      <div id="liveScoreStrip" class="flex gap-2 overflow-x-auto pb-1"></div>
 
-      <!-- 當前挑戰者卡片 -->
       <div class="glass-gold-card rounded-2xl p-4 text-center border-gold/60 shadow-gold-glow">
         <div class="flex items-center justify-center gap-2 text-[11px] uppercase tracking-[0.2em] text-gold/80 mb-1">
           <span data-i18n="currentTurnLabel">CURRENT CHALLENGER</span>
@@ -348,7 +335,7 @@
         </div>
       </div>
 
-      <!-- 階段 A：準備開始（隱藏題目，按開始先顯示題目同啟動5秒倒數） -->
+      <!-- 階段 A：準備開始 -->
       <div id="readyPhaseBox" class="glass-gold-card rounded-3xl p-6 sm:p-8 text-center space-y-5 flex-1 flex flex-col items-center justify-center">
         <div class="w-20 h-20 rounded-full border-2 border-gold/50 bg-gold/10 flex items-center justify-center text-4xl shadow-gold-glow">
           ⏱️
@@ -364,10 +351,9 @@
         </button>
       </div>
 
-      <!-- 階段 B：題目顯示 + 5秒倒數 + 過關 / 過唔到關 -->
+      <!-- 階段 B：題目顯示 + 5秒倒數 -->
       <div id="activePhaseBox" class="hidden glass-gold-card rounded-3xl p-5 sm:p-6 space-y-5 flip-reveal flex-1 flex flex-col justify-between">
         
-        <!-- 題目主題標籤 -->
         <div class="flex items-center justify-between border-b border-gold/20 pb-2.5">
           <span id="questionTopicTag" class="px-3 py-1 rounded-full text-xs font-bold tracking-wider bg-gold/20 text-gold-light border border-gold/40">
             派對題
@@ -375,14 +361,12 @@
           <span class="text-xs font-mono text-gold/80">5.0s LIMIT</span>
         </div>
 
-        <!-- 題目正文 -->
         <div class="min-h-[120px] flex items-center justify-center text-center px-2 py-3">
           <p id="questionText" class="text-xl sm:text-2xl font-extrabold leading-relaxed text-white">
             請說出 3 種...
           </p>
         </div>
 
-        <!-- 5秒倒數計時器 -->
         <div id="timerBox" class="bg-abyss/85 rounded-2xl p-4 border border-gold/35">
           <div class="flex items-center justify-between mb-2">
             <span class="text-xs text-slate-300 flex items-center gap-1.5">
@@ -398,7 +382,6 @@
           </div>
         </div>
 
-        <!-- 判定按鈕：過關 (+1分) vs 過唔到關 (0分) -->
         <div class="grid grid-cols-2 gap-3 pt-1">
           <button onclick="recordTurnResult(false)" id="failBtn"
                   class="py-4 px-3 rounded-2xl border-2 border-rose-400/60 bg-rose-950/60 hover:bg-rose-900/75 text-rose-200 font-bold text-base active:scale-95 transition flex flex-col items-center justify-center gap-1">
@@ -427,7 +410,6 @@
           全員 3 輪挑戰完成！恭喜最高分玩家勝出！
         </p>
 
-        <!-- 冠軍榮譽橫幅 -->
         <div id="winnerBanner" class="mt-3 p-4 rounded-2xl bg-gradient-to-r from-gold/20 via-gold/30 to-gold/20 border border-gold">
           <span class="text-[11px] tracking-widest uppercase text-gold-light block" data-i18n="championLabel">CHAMPION</span>
           <div id="winnerNames" class="font-serifDisplay text-2xl font-extrabold text-white mt-1">
@@ -439,12 +421,8 @@
         </div>
       </div>
 
-      <!-- 完整排名列表 -->
-      <div class="glass-gold-card rounded-2xl p-4 space-y-2" id="leaderboardList">
-        <!-- 動態生成排名 -->
-      </div>
+      <div class="glass-gold-card rounded-2xl p-4 space-y-2" id="leaderboardList"></div>
 
-      <!-- 再玩一局 / 返回設定 -->
       <div class="grid grid-cols-2 gap-3">
         <button onclick="backToSetup()" class="py-3.5 px-4 rounded-2xl border border-gold/50 bg-deepsea text-gold-light font-bold text-sm hover:bg-gold/15 transition">
           <span data-i18n="changeSetupBtn">更改人數 / 主題</span>
@@ -457,14 +435,12 @@
 
   </main>
 
-  <!-- 頁尾品牌版權 -->
   <footer class="relative z-10 text-center py-3 px-4 border-t border-gold/15 text-[11px] text-slate-400/80">
     <p>© 2026 AQUA BARK 海櫞 • <a href="https://www.aqua-bark.com" target="_blank" class="text-gold-light hover:underline">www.aqua-bark.com</a></p>
   </footer>
 
-  <!-- ==================== 核心邏輯與 3,500 題庫引擎 ==================== -->
+  <!-- ==================== 核心邏輯與 PDF 題庫 ==================== -->
   <script>
-    // 1. 路徑顯示處理
     (function initRouteDisplay() {
       const path = window.location.pathname;
       const badge = document.getElementById('routeBadge');
@@ -475,42 +451,36 @@
       }
     })();
 
-    // 2. 主題定義（7大主題 + 隨機主題，絕不顯示題數）
+    // 主題定義（5大主題 + 隨機主題）
     const TOPICS = [
       { id: 'party', icon: '🎉', tc: '派對題', sc: '派对题', en: 'Party' },
-      { id: 'love', icon: '💘', tc: '戀愛及八卦題', sc: '恋爱及八卦题', en: 'Love & Gossip' },
-      { id: 'general', icon: '🌍', tc: '常識題', sc: '常识题', en: 'General Knowledge' },
-      { id: 'kids', icon: '🧸', tc: '兒童題', sc: '儿童题', en: 'Kids' },
-      { id: 'academic_easy', icon: '📘', tc: '學術題（易）', sc: '学术题（易）', en: 'Academic (Easy)' },
-      { id: 'academic_hard', icon: '🎓', tc: '學術題（難）', sc: '学术题（难）', en: 'Academic (Hard)' },
+      { id: 'love', icon: '💘', tc: '戀愛題', sc: '恋爱题', en: 'Love' },
+      { id: 'gossip', icon: '🤫', tc: '八卦題', sc: '八卦题', en: 'Gossip' },
+      { id: 'brainteaser', icon: '🧠', tc: '腦筋急轉彎題', sc: '脑筋急转弯题', en: 'Brain Teaser' },
       { id: 'english', icon: '🔤', tc: '英文題', sc: '英文题', en: 'English Only' },
       { id: 'random', icon: '🎲', tc: '隨機主題', sc: '随机主题', en: 'Random Mix' }
     ];
 
-    // 3. 全域狀態
     const state = {
-      lang: 'tc', // 'tc' | 'sc' | 'en'
+      lang: 'tc',
       soundEnabled: true,
       playerCount: 4,
-      players: [], // [{ name: string, score: number }]
+      players: [],
       selectedTopic: 'party',
       totalTurnsPerPlayer: 3,
-      currentTurnIndex: 0, // 0 to (playerCount * 3 - 1)
+      currentTurnIndex: 0,
       isTimerRunning: false,
       timerInterval: null,
       timeLeft: 5.0,
       usedQuestions: {
         party: new Set(),
         love: new Set(),
-        general: new Set(),
-        kids: new Set(),
-        academic_easy: new Set(),
-        academic_hard: new Set(),
+        gossip: new Set(),
+        brainteaser: new Set(),
         english: new Set()
       }
     };
 
-    // 4. 多語言 UI 字典
     const i18n = {
       tc: {
         backHome: '官網',
@@ -522,7 +492,7 @@
         rule1Desc: '考驗反應力與抗壓極限！在 5 秒倒數結束前，大聲說出題目要求的 3 個答案，成功過關即可奪得 1 分！',
         rule2Heading: '2. 開局設定',
         rule2Item1: '選擇 3 至 15 位玩家，輸入玩家姓名或一鍵自動生成編號。',
-        rule2Item2: '自由挑選專屬題庫主題（派對題、戀愛及八卦題、常識題、兒童題、學術題（易）、學術題（難）、英文題），亦可選擇「隨機主題」混合挑戰！',
+        rule2Item2: '自由挑選專屬題庫主題（派對題、戀愛題、八卦題、腦筋急轉彎題、英文題），亦可選擇「隨機主題」混合挑戰！',
         rule3Heading: '3. 回合流程（每人輪流 3 次）',
         rule3Item1: '整局遊戲共進行 3 個大回合，每位玩家在整場遊戲中會輪流挑戰 3 次。',
         rule3Item2: '輪到該玩家時，畫面會先隱藏題目。準備好後按下「開始」，題目才會顯示並立即啟動 5.0 秒倒數！',
@@ -568,7 +538,7 @@
         rule1Desc: '考验反应力与抗压极限！在 5 秒倒数结束前，大声说出题目要求的 3 个答案，成功过关即可夺得 1 分！',
         rule2Heading: '2. 开局设置',
         rule2Item1: '选择 3 至 15 位玩家，输入玩家姓名或一键自动生成编号。',
-        rule2Item2: '自由挑选专属题库主题（派对题、恋爱及八卦题、常识题、儿童题、学术题（易）、学术题（难）、英文题），亦可选择“随机主题”混合挑战！',
+        rule2Item2: '自由挑选专属题库主题（派对题、恋爱题、八卦题、脑筋急转弯题、英文题），亦可选择“随机主题”混合挑战！',
         rule3Heading: '3. 回合流程（每人轮流 3 次）',
         rule3Item1: '整局游戏共进行 3 个大回合，每位玩家在整场游戏中会轮流挑战 3 次。',
         rule3Item2: '轮到该玩家时，画面会先隐藏题目。准备好后按下“开始”，题目才会显示并立即启动 5.0 秒倒数！',
@@ -614,7 +584,7 @@
         rule1Desc: 'Think fast under pressure! Name 3 items matching the prompt before the 5-second timer hits zero to score 1 point.',
         rule2Heading: '2. Game Setup',
         rule2Item1: 'Select 3 to 15 players and enter custom names or auto-generate player IDs.',
-        rule2Item2: 'Pick a specific category (Party, Love & Gossip, General Knowledge, Kids, Academic Easy/Hard, English Only) or choose Random Mix.',
+        rule2Item2: 'Pick a specific category (Party, Love, Gossip, Brain Teaser, English Only) or choose Random Mix.',
         rule3Heading: '3. Turn Flow (3 Turns Per Player)',
         rule3Item1: 'The game runs for 3 full rounds—every player gets 3 turns in total.',
         rule3Item2: 'The prompt stays hidden until the active player taps "START", which reveals the prompt and triggers the 5.0s countdown.',
@@ -652,7 +622,6 @@
       }
     };
 
-    // 5. Web Audio API 合成音效
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     function playTone(freq, type = 'sine', duration = 0.08, vol = 0.15) {
       if (!state.soundEnabled) return;
@@ -695,7 +664,6 @@
       if (state.soundEnabled) playTone(660, 'sine', 0.1, 0.15);
     }
 
-    // 6. 玩法說明頁面開關
     function openRulesModal() {
       playTone(620, 'sine', 0.08, 0.12);
       document.getElementById('rulesModal').classList.remove('hidden');
@@ -705,7 +673,6 @@
       document.getElementById('rulesModal').classList.add('hidden');
     }
 
-    // 7. 語言切換
     function setLanguage(lang) {
       state.lang = lang;
       ['tc', 'sc', 'en'].forEach(code => {
@@ -732,7 +699,6 @@
       }
     }
 
-    // 8. 人數與玩家名單管理 (3 - 15 人)
     function changePlayerCount(delta) {
       setPlayerCount(state.playerCount + delta);
     }
@@ -801,7 +767,6 @@
       });
     }
 
-    // 9. 主題按鈕渲染與選擇（不顯示題數）
     function renderTopicButtons() {
       const grid = document.getElementById('topicGrid');
       grid.innerHTML = '';
@@ -833,7 +798,6 @@
       renderTopicButtons();
     }
 
-    // 10. 開始遊戲與回合控制
     function startGame() {
       const inputs = document.querySelectorAll('#playerInputsContainer input');
       state.players = Array.from(inputs).map((inp, idx) => ({
@@ -884,7 +848,6 @@
       document.getElementById('playerAttemptText').textContent = dict.attemptFmt(roundNum, state.totalTurnsPerPlayer);
       document.getElementById('currentPlayerName').textContent = state.players[playerIdx].name;
 
-      // 更新即時迷你計分條
       const strip = document.getElementById('liveScoreStrip');
       strip.innerHTML = '';
       state.players.forEach((p, idx) => {
@@ -902,34 +865,30 @@
       stopTimer();
       updateGameHeaderAndTurnUI();
 
-      // 隱藏題目，顯示準備畫面
       document.getElementById('activePhaseBox').classList.add('hidden');
       document.getElementById('readyPhaseBox').classList.remove('hidden');
       document.getElementById('timerBox').classList.remove('urgent-pulse');
     }
 
-    // 11. 按「開始」顯示題目並啟動 5.0 秒倒數
     function revealAndStartTimer() {
       playTone(720, 'sine', 0.1, 0.18);
 
-      // 決定實際抽取哪個主題（若選 random 則從 7 大主題中隨機挑一）
-      const nonRandomIds = ['party', 'love', 'general', 'kids', 'academic_easy', 'academic_hard', 'english'];
+      const nonRandomIds = ['party', 'love', 'gossip', 'brainteaser', 'english'];
       const actualTopicId = state.selectedTopic === 'random'
         ? nonRandomIds[Math.floor(Math.random() * nonRandomIds.length)]
         : state.selectedTopic;
 
+      const bank = QUESTION_BANKS[actualTopicId];
       const usedSet = state.usedQuestions[actualTopicId];
-      if (usedSet.size >= 500) usedSet.clear();
+      if (usedSet.size >= bank.length) usedSet.clear();
 
       let qIdx;
       do {
-        qIdx = Math.floor(Math.random() * 500);
+        qIdx = Math.floor(Math.random() * bank.length);
       } while (usedSet.has(qIdx));
       usedSet.add(qIdx);
 
-      // 英文題永遠出英文；其他主題跟隨介面語言（繁/簡/英）
-      const effectiveLang = actualTopicId === 'english' ? 'en' : state.lang;
-      const questionStr = getQuestionFromBank(actualTopicId, qIdx, effectiveLang);
+      const questionStr = bank[qIdx];
 
       document.getElementById('questionTopicTag').textContent = getTopicLabel(actualTopicId);
       document.getElementById('questionText').textContent = questionStr;
@@ -1000,7 +959,6 @@
       }
     }
 
-    // 12. 記錄過關 / 過唔到關，並進入下一位或結算
     function recordTurnResult(passed) {
       stopTimer();
       const n = state.players.length;
@@ -1059,301 +1017,134 @@
     }
 
     // =========================================================================
-    // 13. 3,500 題題庫引擎（7 大主題 × 各 500 題，不顯示題數）
+    // 五秒定律 PDF 題庫（派對題、戀愛題、八卦題、腦筋急轉彎題、英文題）
     // =========================================================================
     const QUESTION_BANKS = {
-      party: {
-        tc: [
-          '說出 3 種去酒吧必點的經典調酒', '說出 3 個去 KTV 必唱的廣東話金曲歌名', '說出 3 個派對上常見的飲酒遊戲名稱',
-          '說出 3 種適合做下酒菜的香口小食', '說出 3 個酒後最容易出現的失態行為', '說出 3 個香港著名的夜生活或消遣好去處',
-          '說出 3 種你最怕別人敬你的烈酒', '說出 3 個玩桌遊時最容易反面的原因', '說出 3 種便利店買得到的解酒飲品或食品',
-          '說出 3 個派對合照時最常見的誇張 Pose', '說出 3 種無酒精但依然好飲的派對特飲', '說出 3 個打麻雀時最常講的口頭禪',
-          '說出 3 種唱 K 時最令人反感的霸咪行為', '說出 3 個去旅行包棟開 Party 必帶的物品', '說出 3 種燒烤（BBQ）最受歡迎的食物',
-          '說出 3 個猜枚時常用的飲酒口號', '說出 3 種生日派對上不可或缺的佈置物品', '說出 3 個凌晨兩點肚餓會叫的外賣食物',
-          '說出 3 種啤牌（撲克牌）的經典玩法', '說出 3 個讓人一聽就想跳舞的派對音樂曲風'
-        ],
-        sc: [
-          '说出 3 种去酒吧必点的经典鸡尾酒', '说出 3 个去 KTV 必唱的经典金曲歌名', '说出 3 个派对上常见的喝酒游戏名称',
-          '说出 3 种适合做下酒菜的香口小吃', '说出 3 个酒后最容易出现的失态行为', '说出 3 个著名的夜生活或聚会好去处',
-          '说出 3 种你最怕别人敬你的烈酒', '说出 3 个玩桌游时最容易翻脸的原因', '说出 3 种便利店买得到的解酒饮品或食品',
-          '说出 3 个派对合照时最常见的夸张 Pose', '说出 3 种无酒精但依然好喝的派对特饮', '说出 3 个打麻将时最常说的口头禅',
-          '说出 3 种唱 K 时最令人反感的麦霸行为', '说出 3 个去旅行包栋开 Party 必带的物品', '说出 3 种烧烤（BBQ）最受欢迎的食物',
-          '说出 3 个划拳时常用的喝酒口号', '说出 3 种生日派对上不可或缺的布置物品', '说出 3 个凌晨两点饿了会点的外卖食物',
-          '说出 3 种扑克牌的经典玩法', '说出 3 个让人一听就想跳舞的派对音乐曲风'
-        ],
-        en: [
-          'Name 3 classic cocktails ordered at a bar', 'Name 3 ultimate karaoke anthems everyone sings', 'Name 3 popular party drinking games',
-          'Name 3 crispy snacks that pair best with beer', 'Name 3 things people regret doing after too many drinks', 'Name 3 famous nightlife districts around the world',
-          'Name 3 types of strong liquor shots', 'Name 3 board games that ruin friendships', 'Name 3 hangover remedies people swear by',
-          'Name 3 classic poses people make in group party photos', 'Name 3 delicious non-alcoholic mocktails', 'Name 3 things people yell during a tense game night',
-          'Name 3 annoying habits of a karaoke mic hog', 'Name 3 essential items for a weekend villa party', 'Name 3 must-have foods at a backyard BBQ',
-          'Name 3 famous toasting cheers in different languages', 'Name 3 decorations needed for a birthday bash', 'Name 3 late-night fast food orders at 2 AM',
-          'Name 3 classic card games played with a standard deck', 'Name 3 music genres that instantly get people dancing'
-        ]
-      },
-      love: {
-        tc: [
-          '說出 3 個初次約會絕對不能踩的「地雷」行為', '說出 3 個代表「渣男／渣女」的經典藉口', '說出 3 個情侶最容易吵架的日常瑣事',
-          '說出 3 個浪漫求婚地點', '說出 3 個發現另一半可能出軌的蛛絲馬跡', '說出 3 個曖昧期最令人心動的瞬間',
-          '說出 3 種最受歡迎的情人節禮物', '說出 3 個分手的常見體面理由', '說出 3 個令你對異性瞬間扣分的小動作',
-          '說出 3 部經典愛情電影名稱', '說出 3 個見家長時必備的禮貌表現', '說出 3 個前度突然聯絡你的可能原因',
-          '說出 3 種情侶之間的親密暱稱', '說出 3 個讓人一眼心動的異性特質', '說出 3 個拍拖紀念日必做的浪漫活動',
-          '說出 3 個在交友 App 上最常見的「照騙」特徵', '說出 3 句電影或劇集裡的經典告白台詞', '說出 3 個暗戀一個人時會偷做的舉動',
-          '說出 3 個遠距離戀愛（Long D）維持感情的方法', '說出 3 個辦公室戀情容易曝光的破綻'
-        ],
-        sc: [
-          '说出 3 个初次约会绝对不能踩的“雷区”行为', '说出 3 个代表“渣男／渣女”的经典借口', '说出 3 个情侣最容易吵架的日常琐事',
-          '说出 3 个浪漫求婚地点', '说出 3 个发现另一半可能劈腿的蛛丝马迹', '说出 3 个暧昧期最令人心动的瞬间',
-          '说出 3 种最受欢迎的情人节礼物', '说出 3 个分手的常见体面理由', '说出 3 个令你对异性瞬间扣分的小动作',
-          '说出 3 部经典爱情电影名称', '说出 3 个见家长时必备的礼貌表现', '说出 3 个前任突然联系你的可能原因',
-          '说出 3 种情侣之间的亲密昵称', '说出 3 个让人一眼心动的异性特质', '说出 3 个恋爱纪念日必做的浪漫活动',
-          '说出 3 个在交友 App 上最常见的“照骗”特征', '说出 3 句电影或剧集里的经典告白台词', '说出 3 个暗恋一个人时会偷做的举动',
-          '说出 3 个异地恋维持感情的方法', '说出 3 个办公室恋情容易曝光的破绽'
-        ],
-        en: [
-          'Name 3 major red flags on a first date', 'Name 3 classic excuses used by players or cheaters', 'Name 3 petty things couples argue about most',
-          'Name 3 romantic places to propose', 'Name 3 signs someone might be hiding a secret crush', 'Name 3 heart-fluttering moments during the talking stage',
-          'Name 3 popular Valentine’s Day gifts', 'Name 3 polite clichés people say during a breakup', 'Name 3 instant turn-offs when meeting someone new',
-          'Name 3 iconic romantic movies of all time', 'Name 3 tips for meeting your partner’s parents', 'Name 3 reasons an ex suddenly texts you at midnight',
-          'Name 3 cute pet names couples call each other', 'Name 3 attractive traits people notice immediately', 'Name 3 romantic anniversary date ideas',
-          'Name 3 clichés found on dating app profiles', 'Name 3 famous love songs', 'Name 3 things people do when stalking their crush online',
-          'Name 3 ways to keep a long-distance relationship alive', 'Name 3 signs two coworkers are secretly dating'
-        ]
-      },
-      general: {
-        tc: [
-          '說出 3 個歐洲國家的首都', '說出 3 種屬於哺乳類的海洋動物', '說出 3 個太陽系的行星名稱',
-          '說出 3 個香港島的港鐵站名稱', '說出 3 種需要電池才能運作的家居電器', '說出 3 個世界著名的博物館',
-          '說出 3 種含有豐富維他命 C 的水果', '說出 3 個奧運會的田徑比賽項目', '說出 3 個東南亞國家名稱',
-          '說出 3 種常見的交通工具', '說出 3 個世界七大奇蹟（古代或新七大奇蹟）', '說出 3 種中國傳統節日',
-          '說出 3 個國際知名的汽車品牌', '說出 3 種天氣預報常見的天氣現象', '說出 3 個全球面積最大的國家',
-          '說出 3 種樂器名稱（弦樂器）', '說出 3 個世界上著名的河流名稱', '說出 3 種日常生活中可回收的物品',
-          '說出 3 個著名的國際機場代號或名稱', '說出 3 種常見的烹調方法'
-        ],
-        sc: [
-          '说出 3 个欧洲国家的首都', '说出 3 种属于哺乳类的海洋动物', '说出 3 个太阳系的行星名称',
-          '说出 3 个地铁站名称', '说出 3 种需要电池才能运作的家居电器', '说出 3 个世界著名的博物馆',
-          '说出 3 种含有丰富维生素 C 的水果', '说出 3 个奥运会的田径比赛项目', '说出 3 个东南亚国家名称',
-          '说出 3 种常见的交通工具', '说出 3 个世界七大奇迹', '说出 3 种中国传统节日',
-          '说出 3 个国际知名的汽车品牌', '说出 3 种天气预报常见的天气现象', '说出 3 个全球面积最大的国家',
-          '说出 3 种弦乐器名称', '说出 3 个世界上著名的河流名称', '说出 3 种日常生活中可回收的物品',
-          '说出 3 个著名的国际机场名称', '说出 3 种常见的烹饪方法'
-        ],
-        en: [
-          'Name 3 capital cities in Europe', 'Name 3 marine mammals', 'Name 3 planets in our solar system',
-          'Name 3 major international airlines', 'Name 3 household devices that use batteries', 'Name 3 world-famous museums',
-          'Name 3 fruits rich in Vitamin C', 'Name 3 Olympic track and field events', 'Name 3 countries in Southeast Asia',
-          'Name 3 modes of public transportation', 'Name 3 Wonders of the World', 'Name 3 major global currencies',
-          'Name 3 famous luxury car brands', 'Name 3 types of extreme weather phenomena', 'Name 3 of the largest countries by land area',
-          'Name 3 stringed musical instruments', 'Name 3 famous rivers in the world', 'Name 3 recyclable household materials',
-          'Name 3 major oceans on Earth', 'Name 3 common cooking methods'
-        ]
-      },
-      kids: {
-        tc: [
-          '說出 3 種黃色的水果', '說出 3 隻有四條腿的動物', '說出 3 個迪士尼卡通人物',
-          '說出 3 種天上飛的交通工具或動物', '說出 3 種雪糕的口味', '說出 3 個公園裡常見的遊樂設施',
-          '說出 3 種圓形的食物', '說出 3 個書包裡每天都會帶的文具', '說出 3 種海洋裡的魚類或生物',
-          '說出 3 個超級英雄的名字', '說出 3 種綠色的蔬菜', '說出 3 種會發出「汪汪」或「喵喵」以外叫聲的動物',
-          '說出 3 個童話故事的名字', '說出 3 種冬天穿的保暖衣物', '說出 3 種早餐常吃的食物',
-          '說出 3 個運動場上用到的球類', '說出 3 種彩虹的顏色', '說出 3 個動物園裡看得到的大型動物',
-          '說出 3 種甜品或糖果的名字', '說出 3 個你最喜歡的卡通片名稱'
-        ],
-        sc: [
-          '说出 3 种黄色的水果', '说出 3 只四条腿的动物', '说出 3 个迪士尼卡通人物',
-          '说出 3 种天上飞的交通工具或动物', '说出 3 种冰淇淋的口味', '说出 3 个公园里常见的游乐设施',
-          '说出 3 种圆形的食物', '说出 3 个书包里每天都会带的文具', '说出 3 种海洋里的鱼类或生物',
-          '说出 3 个超级英雄的名字', '说出 3 种绿色的蔬菜', '说出 3 种会发出叫声的农场动物',
-          '说出 3 个童话故事的名字', '说出 3 种冬天穿的保暖衣物', '说出 3 种早餐常吃的食物',
-          '说出 3 个运动场上用到的球类', '说出 3 种彩虹的颜色', '说出 3 个动物园里看得到的大型动物',
-          '说出 3 种甜品或糖果的名字', '说出 3 个你最喜欢的动画片名称'
-        ],
-        en: [
-          'Name 3 yellow fruits', 'Name 3 animals with four legs', 'Name 3 Disney cartoon characters',
-          'Name 3 things that can fly in the sky', 'Name 3 flavors of ice cream', 'Name 3 things you see at a playground',
-          'Name 3 round foods', 'Name 3 school supplies inside a backpack', 'Name 3 creatures that live in the ocean',
-          'Name 3 famous superheroes', 'Name 3 green vegetables', 'Name 3 animals you can see on a farm',
-          'Name 3 classic fairy tales', 'Name 3 clothes you wear in winter', 'Name 3 foods people eat for breakfast',
-          'Name 3 types of sports balls', 'Name 3 colors of the rainbow', 'Name 3 big animals at the zoo',
-          'Name 3 sweet desserts or candies', 'Name 3 fun birthday party games'
-        ]
-      },
-      academic_easy: {
-        tc: [
-          '說出 3 個元素週期表上的化學元素', '說出 3 位中國歷史上的著名皇帝', '說出 3 個幾何學的基本平面圖形',
-          '說出 3 位著名的西方古典音樂家', '說出 3 個莎士比亞的戲劇作品', '說出 3 個基本的物理量單位（如米、秒）',
-          '說出 3 個世界主要宗教名稱', '說出 3 位獲得諾貝爾獎的華人或科學家', '說出 3 個中國四大名著的書名',
-          '說出 3 個英語中的基本詞性（如名詞）', '說出 3 個三大洋的名稱', '說出 3 個光合作用所需的條件或產物',
-          '說出 3 位文藝復興時期的藝術家', '說出 3 個地球內部構造的名稱', '說出 3 個常見的金屬名稱',
-          '說出 3 個世界古代文明發源地', '說出 3 個生物細胞的基本結構', '說出 3 個經濟學常見名詞（如通脹）',
-          '說出 3 位著名的古希臘哲學家', '說出 3 個太陽系中的氣態巨行星'
-        ],
-        sc: [
-          '说出 3 个元素周期表上的化学元素', '说出 3 位中国历史上的著名皇帝', '说出 3 个几何学的基本平面图形',
-          '说出 3 位著名的西方古典音乐家', '说出 3 个莎士比亚的戏剧作品', '说出 3 个基本的物理量单位（如米、秒）',
-          '说出 3 个世界主要宗教名称', '说出 3 位获得诺贝尔奖的科学家', '说出 3 个中国四大名著的书名',
-          '说出 3 个英语中的基本词性（如名词）', '说出 3 个三大洋的名称', '说出 3 个光合作用所需的条件或产物',
-          '说出 3 位文艺复兴时期的艺术家', '说出 3 个地球内部构造的名称', '说出 3 个常见的金属名称',
-          '说出 3 个世界古代文明发源地', '说出 3 个生物细胞的基本结构', '说出 3 个经济学常见名词（如通胀）',
-          '说出 3 位著名的古希腊哲学家', '说出 3 个太阳系中的气态巨行星'
-        ],
-        en: [
-          'Name 3 elements on the Periodic Table', 'Name 3 basic 2D geometric shapes', 'Name 3 famous classical music composers',
-          'Name 3 plays written by William Shakespeare', 'Name 3 standard SI units of measurement', 'Name 3 major world religions',
-          'Name 3 famous scientists in history', 'Name 3 parts of speech in English grammar', 'Name 3 major oceans on Earth',
-          'Name 3 things required for photosynthesis', 'Name 3 Renaissance artists', 'Name 3 layers of the Earth',
-          'Name 3 common metals', 'Name 3 ancient civilizations', 'Name 3 basic parts of a biological cell',
-          'Name 3 common economics terms', 'Name 3 ancient Greek philosophers', 'Name 3 continents on Earth',
-          'Name 3 states of matter', 'Name 3 types of triangles'
-        ]
-      },
-      academic_hard: {
-        tc: [
-          '說出 3 個拉丁文或希臘文詞源的心理學防衛機制', '說出 3 個微積分中的基本求導法則或定理', '說出 3 個熱力學定律的核心概念',
-          '說出 3 種非歐幾里得幾何學或拓撲學概念', '說出 3 個聯合國安理會常任理事國以外的 G20 成員國', '說出 3 個存在主義哲學家的名字',
-          '說出 3 種人體腦神經（十二對腦神經之一）名稱', '說出 3 個量子力學中的著名思想實驗或原理', '說出 3 個宏觀經濟學中的貨幣政策工具',
-          '說出 3 個有機化學中的官能基（Functional Groups）', '說出 3 個布雷頓森林體系建立的國際機構或協定', '說出 3 種地質年代（如寒武紀）名稱',
-          '說出 3 個語言學的分支學科（如音韻學）', '說出 3 個統計學中的機率分佈名稱', '說出 3 位獲得菲爾茲獎（Fields Medal）的數學家',
-          '說出 3 個細胞有絲分裂（Mitosis）的階段名稱', '說出 3 個歐洲啟蒙運動時期的思想家', '說出 3 個電磁學麥克斯韋方程組涉及的物理量',
-          '說出 3 個國際法中的基本原則', '說出 3 種恆星演化的最終階段天體'
-        ],
-        sc: [
-          '说出 3 个心理学中的防御机制名称', '说出 3 个微积分中的基本求导法则或定理', '说出 3 个热力学定律的核心概念',
-          '说出 3 种拓扑学或非欧几何学概念', '说出 3 个安理会常任理事国以外的 G20 成员国', '说出 3 个存在主义哲学家的名字',
-          '说出 3 种人体脑神经（十二对脑神经之一）名称', '说出 3 个量子力学中的著名原理或实验', '说出 3 个宏观经济学中的货币政策工具',
-          '说出 3 个有机化学中的官能团（Functional Groups）', '说出 3 个布雷顿森林体系建立的国际机构', '说出 3 种地质年代（如寒武纪）名称',
-          '说出 3 个语言学的分支学科（如音韵学）', '说出 3 个统计学中的概率分布名称', '说出 3 位获得菲尔兹奖的数学家',
-          '说出 3 个细胞有丝分裂（Mitosis）的阶段名称', '说出 3 个欧洲启蒙运动时期的思想家', '说出 3 个麦克斯韦方程组涉及的物理量',
-          '说出 3 个国际法中的基本原则', '说出 3 种恒星演化的最终阶段天体'
-        ],
-        en: [
-          'Name 3 psychological defense mechanisms', 'Name 3 fundamental theorems or rules in calculus', 'Name 3 laws of thermodynamics',
-          'Name 3 existentialist philosophers', 'Name 3 of the 12 human cranial nerves', 'Name 3 principles or thought experiments in quantum mechanics',
-          'Name 3 monetary policy tools used by central banks', 'Name 3 functional groups in organic chemistry', 'Name 3 geological periods in Earth’s history',
-          'Name 3 subfields of theoretical linguistics', 'Name 3 probability distributions in statistics', 'Name 3 Fields Medal-winning mathematicians',
-          'Name 3 phases of eukaryotic mitosis', 'Name 3 Enlightenment thinkers', 'Name 3 physical quantities in Maxwell’s equations',
-          'Name 3 final evolutionary remnants of stars', 'Name 3 logical fallacies in formal rhetoric', 'Name 3 noble gases on the periodic table',
-          'Name 3 organelles unique to eukaryotic cells', 'Name 3 macroeconomic indicators'
-        ]
-      },
-      english: {
-        en: [
-          'Name 3 English words that start with the letter "Q"', 'Name 3 irregular verbs in English with their past tense', 'Name 3 countries where English is an official language',
-          'Name 3 English idioms involving animals', 'Name 3 words that rhyme with "Night"', 'Name 3 English adjectives to describe delicious food',
-          'Name 3 professions ending in "-ist"', 'Name 3 English words with silent letters', 'Name 3 compound words in English (e.g., sunflower)',
-          'Name 3 English words that are palindromes (e.g., level)', 'Name 3 famous English-speaking authors', 'Name 3 English prepositions of place',
-          'Name 3 English words that have 5 or more syllables', 'Name 3 British slang words and their meanings', 'Name 3 English words borrowed from French',
-          'Name 3 collective nouns for animals (e.g., a pride of lions)', 'Name 3 English synonyms for the word "Happy"', 'Name 3 English words starting with "Un-"',
-          'Name 3 musical genres with English names', 'Name 3 English proverbs or common sayings'
-        ]
-      }
+      party: [
+        '說出3種啤酒品牌', '說出3種經典調酒名稱', '說出3個喝醉後最常做的失態行為', '說出3種宿醉隔天最有效的解酒方法',
+        '說出3個酒吧裡最常見的下酒菜', '說出3種烈酒(高度數酒類)', '說出3個喝醉酒的人最常說的口頭禪', '說出3個勸酒時最常聽到的台詞',
+        '說出3個在夜店或酒吧裡最容易掉的東西', '說出3種適合拿來當懲罰的「暗黑特調」飲料', '說出3個喝酒玩遊戲時最常喊的口號', '說出3個讓人一秒酒醒的突發狀況',
+        '說出3個喝醉後絕對不能做的事', '說出3種便利商店買得到的酒類', '說出3個在酒局裡最討人厭的行為', '說出3種無酒精但派對感十足的飲料',
+        '說出3個喝醉後隔天起床最怕看到的事', '說出3個適合一群人乾杯慶祝的理由', '說出3種紅酒或香檳的產地國家', '說出3個在酒吧搭訕別人時常用的開場白',
+        '說出3個喝醉後情緒失控的表現', '說出3種用來裝酒的容器', '說出3個拒絕別人勸酒的理由', '說出3個凌晨三點還在外面遊蕩的原因',
+        '說出3個派對結束後大家最常說的話', '說出3首KTV必點的嗨歌', '說出3首失戀時必唱的悲傷情歌', '說出3位華語樂壇的天王或天后',
+        '說出3首歌名裡有「愛」字的歌', '說出3個在KTV裡的「咪霸」行為', '說出3首適合男女對唱的經典歌曲', '說出3個韓國男團或女團的名字',
+        '說出3首前奏一響全場就會尖叫的歌', '說出3個樂器名稱', '說出3首抖音或 Reels 上超洗腦的神曲', '說出3個唱歌走音時用來令你冇咁尷尬的藉口',
+        '說出3首英文經典流行歌', '說出3位台灣或香港的知名樂團', '說出3首歌名裡有「顏色」的歌', '說出3個在包廂裡除了唱歌以外大家都在做的事',
+        '說出3首周杰倫的歌', '說出3首 Taylor Swift 的歌', '說出3首陳奕迅的歌', '說出3個 BlackPink 的歌',
+        '說出3種 MC張天賦的歌', '說出3首畢業典禮常聽到的歌', '說出3個選秀節目出身的歌手', '說出3首粵語經典金曲',
+        '說出3個本地Rapper名', '說出3首陳蕾的歌', '說出3種罪惡感爆表的宵夜', '說出3種鹹酥雞攤必點的炸物',
+        '說出3家連鎖速食店品牌', '說出3種天仁茗茶的飲品', '說出3種海底撈的湯底', '說出3種泡麵口味',
+        '說出3種很多人不喜歡吃的食物', '說出3種披薩上常見的配料', '說出3種吃起來會讓嘴巴很臭的食物', '說出3種甜點名稱',
+        '說出3種夜市常見的小吃', '說出3種吃起來聲音很大的零食', '說出3種冰淇淋口味', '說出3種壽司店必點的壽司',
+        '說出3種早餐店常見的餐點', '說出3種辣到讓人噴火的食物', '說出3種減肥期間絕對不能碰的食物', '說出3種派對外送最常叫的食物',
+        '說出3種水果名稱(黃色的)', '說出3種需要剝殼或剝皮才能吃的食物', '說出3種巧克力品牌', '說出3種港式飲茶必點的點心',
+        '說出3種放題回本必拿的食材', '說出3種便利商店微波食品', '說出3種煮飯時常用的調味料', '說出3個你想鬧佢的人',
+        '說出3個 KamL 特徵', '說出3個遇到熟人卻叫不出對方名字時的化解方法', '說出3個上大號發現沒衛生紙時的自救方法', '說出3個 KamL 朋友的名',
+        '說出3個放屁被發現時最瞎的藉口', '說出3個在安靜的電梯裡最尷尬的事', '說出3個對現任講「唔小心甩咗前度張相」嘅藉口', '說出3個講別人壞話唔俾人發現嘅方法',
+        '說出3個最多菲律賓人既地方', '說出3個聚會冷場時可以用來救場的話題', '說出3個交換禮物最唔想收到嘅禮物', '說出3個交換禮物最想收到嘅禮物',
+        '說出3個容易攝喺牙罅嘅野食', '說出3個好容易串錯嘅英文名', '說出3個食完唔想買單嘅餐廳名', '說出3個喺條街撞到唔想相認嘅人',
+        '說出3個在朋友家把東西弄壞的補救方法', '說出3個食字Gag', '說出3個送完一定要撕標籤既禮物', '說出3個遲到藉口',
+        '說出3個拍照時大家都在笑只有你閉眼的理由', '說出3個難食又要扮好食嘅餸', '說出3個被父母突然闖進房間時正在做的事', '說出3個你覺得自己最型/美的身體部位'
+      ],
+      love: [
+        '講出3個令你覺得對方對你有意思嘅微細舉動', '講出3個曖昧期最容易令人心動嘅瞬間', '講出3種你認為最有效嘅「脫單/出 Pool」方法', '講出3個交友App上最常見嘅伏位',
+        '講出3個曖昧對象做咗會令你即刻red flag嘅行為', '講出3個試探對方係咪單身嘅自然問題', '講出3個曖昧期最忌諱問對方嘅問題', '講出3個令你覺得「對方只係當我係兵/水泡」嘅跡象',
+        '講出3種告白最容易成功嘅場合或時機', '講出3句聽完會令你即刻面紅耳熱嘅情話', '講出3個曖昧對象覆你訊息好慢嘅可能原因', '講出3個你揀對象最睇重嘅外在條件',
+        '講出3個你揀對象最睇重嘅內在性格', '講出3個喺派對或聚會度認識異性嘅藉口', '講出3個曖昧期最折磨人嘅心態', '講出3個對方喺IG/Story 暗示想你約佢嘅舉動',
+        '講出3個第一次單獨食飯最唔應該點嘅食物(食相難看)', '講出3個令你覺得一個人好有魅力嘅特質', '講出3個拒絕人哋表白時最常用嘅「好人卡」藉口', '講出3個曖昧期「AA制」嘅原因',
+        '講出3個「Player/海王」嘅特徵', '講出3個暗戀一個人時先會做嘅傻事', '講出3個第一次約會最適合去嘅地方', '講出3個第一次約會絕對唔可以遲到嘅補救方法',
+        '講出3個確認關係前一定要傾清楚嘅價值觀', '講出3個情侶之間最甜蜜嘅暱稱', '講出3件另一半做過會令你覺得好窩心嘅小事', '講出3個情侶去旅行必做嘅浪漫事',
+        '講出3個紀念日一定要做嘅儀式感舉動', '講出3個情侶之間最啱一齊做嘅宅家活動', '講出3個另一半病咗嗰陣你會為佢做嘅事', '講出3種情侶之間最常用嘅身體接觸(拖手以外)',
+        '講出3個拍拖之後先會發現對方嘅可愛反差', '講出3個適合情侶一齊培養嘅共同興趣', '講出3個令感情保持新鮮感嘅秘訣', '講出3個情侶影合照最經典嘅 Pose',
+        '講出3個另一半煮飯俾你食嗰陣你最想食嘅餸', '講出3個拍拖耐咗之後會變咗「老夫老妻」嘅表現', '講出3個另一半喺公眾場合護住你嘅行為', '講出3個睡前情侶之間會講嘅話題',
+        '講出3個情侶手機入面必有嘅嘢', '講出3個送禮俾另一半最穩陣唔會出事嘅選擇', '講出3個另一半讚你嗰陣你最受落嘅說話', '講出3個拍拖之後先明白嘅道理',
+        '講出3個情侶之間獨有嘅秘密暗號或習慣', '講出3個喺街度見到人哋好恩愛會令你羨慕嘅畫面', '講出3個另一半好努力氹你開心嘅表現', '講出3個拍拖令你變好咗嘅地方',
+        '講出3個情侶一齊行街最常去嘅地方', '講出3個你覺得「有佢喺身邊真係好好」嘅時刻', '講出3句嗌交嗰陣絕對唔可以講出口嘅說話', '講出3個另一半做咗會令你即刻嬲爆嘅行為',
+        '講出3個情侶之間最常因為咩生活瑣事而嗌交', '講出3句另一半話「我冇嬲」但其實嬲緊嘅潛台詞', '講出3個另一半嬲緊嗰陣最有效嘅「降火/氹返」招數', '講出3個情侶冷戰期間最折磨人嘅地方',
+        '講出3個你絕對唔可以接受嘅感情底線', '講出3個另一半同異性朋友相處令你呷醋嘅行為', '講出3個嗌交嗰陣最忌諱嘅行為', '講出3個另一半忽略你嗰陣你嘅反應',
+        '講出3個情侶去旅行最容易嗌交嘅導火線', '講出3個另一半幫你影相影得好醜嗰陣你嘅反應', '講出3個你最討厭另一半喺朋友面前做嘅事', '講出3個感情入面「唔信任對方」嘅表現',
+        '講出3個另一半講大話被你拆穿嗰陣嘅藉口', '講出3個覺得對方「唔夠重視自己」嘅瞬間', '講出3個情侶之間金錢觀唔夾會出現嘅問題', '講出3個另一半忘記重要日子(生日/紀念日)嘅補救方法',
+        '講出3個拍拖期間最容易令人產生疲憊感嘅原因', '講出3個對方喺你講心事嗰陣俾出最差勁嘅回應', '講出3個情侶同居之後最容易產生摩擦嘅習慣', '講出3個你發現另一半偷睇你手機嗰陣嘅反應',
+        '講出3個感情出現裂痕嘅早期警號', '講出3個令你覺得「同佢溝通唔到」嘅情況', '講出3個嗌完交和好之後情侶最常做嘅事', '講出3個令你決定要同一個人分手嘅原因',
+        '講出3個分手之後最難熬嘅時刻', '講出3個失戀之後用嚟療傷/發洩嘅方法', '講出3樣前度留低喺你屋企最難處理嘅遺物', '講出3個分手時最常聽到嘅「爛藉口」'
+      ],
+      gossip: [
+        '講出3件你細個做過最頑皮或者最蠢嘅事', '講出3次你讀書時期最嚴重嘅犯校規紀錄', '講出3件你到而家都唔敢俾阿爸阿媽知道嘅秘密', '講出3個你曾經喺公眾場合出過嘅大洋相',
+        '講出3件你細個偷攞過或者整爛過屋企人嘅嘢', '講出3個你以前最柒嘅造型或者髮型黑歷史', '講出3次你考試作弊或者差啲肥佬嘅經歷', '講出3件你飲醉酒之後做過最失控嘅瘀事',
+        '講出3個你曾經講過最大膽嘅大話', '講出3件你細個相信過但長大先知係假嘅荒謬事', '講出3個你曾經得罪過或者激嬲過嘅人', '講出3件你中學時期做過最中二病嘅行為',
+        '講出3次你因為懶惰而釀成大禍嘅經歷', '講出3個你細個幫人改過或者被人改過嘅花名', '講出3件你曾經喺網上面做過最無聊或者最悔恨嘅事', '講出3個你曾經沉迷到廢寢忘餐嘅無聊玩意',
+        '講出3件你喺學校廁所或者課室偷做過嘅秘密勾當', '講出3個你細個最驚但而家覺得好無聊嘅嘢', '講出3次你唔小心整親自己最笨拙嘅經歷', '講出3件你曾經因為貪小便宜而中伏嘅事',
+        '講出3個你以前寫過最肉麻嘅日記、情信或者社交平台 Post', '講出3件你試過喺屋企偷食或者偷睇禁片嘅經歷', '講出3個你做過最失敗嘅廚藝或者DIY 作品', '講出3件你曾經因為面子問題而硬撐嘅事',
+        '講出3個你呢世人做過最後悔嘅決定', '講出3個你手機相簿入面絕對唔可以俾人睇到嘅相或影片類型', '講出3個你最近喺 Google 或 YouTube 搜尋過最奇怪嘅關鍵字', '講出3個你IG淨係用嚟偷窺人哋嘅「小號/分身 Account」用途',
+        '講出3個你喺交友App上面講過嘅大話或者誇大咗嘅資料', '講出3個你手機入面最見不得光嘅App 或者瀏覽紀錄', '講出3個你曾經偷偷Cap圖(Screenshot)人哋對話或 Post 嘅原因', '講出3個你喺 WhatsApp/IG 群組入面講過人哋壞話嘅對象類型',
+        '講出3個你曾經因為唔想覆訊息而用過嘅藉口', '講出3個你Block 過或者 Mute(靜音)過嘅人嘅關係(例如親戚、同事)', '講出3個你影相P圖P得最誇張嘅部位', '講出3個你深夜自己一個喺房用手機睇得最多嘅內容',
+        '講出3個你曾經喺網上同人鬧交(做鍵盤戰士)嘅話題', '講出3個你手機 Notes(備忘錄)入面寫低嘅秘密內容', '講出3個你假裝唔得閒但其實喺屋企碌手機嘅時刻', '講出3個你 IG Close Friends (摯友名單)入面先會 Post 嘅內容',
+        '講出3個你曾經喺網上買過最後悔或者最羞恥嘅物品', '講出3個你最經常去偷睇佢IG/FB嘅人(前度、仇人、暗戀對象等)', '講出3個你曾經喺網上扮過高富帥/白富美嘅虛榮行為', '講出3個你手機入面仲留住嘅前度遺物(相、錄音、對話)',
+        '講出3個你曾經因為發錯訊息或者發錯 Story 而差啲出事嘅內容', '講出3個你睇過最重口味或者最奇怪嘅影片類型', '講出3個你喺網上呃Like 專用嘅發文套路', '講出3個你唔敢用真名留言而開假 Account 嘅原因',
+        '講出3個你手機入面最佔容量但又唔捨得刪嘅無聊嘢', '講出3個你如果突然離世最想人哋幫你即刻刪除嘅數碼紀錄', '講出3個你歷任前度嘅共通缺點', '講出3件你曾經為咗追一個人而做過最卑微或者最瘋狂嘅事',
+        '講出3個你曾經暗戀過但最後冇一齊到嘅對象類型(例如同學、同事)', '講出3個你喺感情入面做過最對唔住前度嘅事', '講出3個你曾經同時對超過一個人有好感嘅經歷', '講出3個你拍拖期間偷睇過另一半手機發現嘅秘密',
+        '講出3個你分手之後依然偷偷留意前度嘅行為', '講出3個你曾經收過或者送過最敷衍嘅禮物', '講出3個你喺拍拖期間講過最大嘅大話', '講出3個你對前度最不滿但當時冇講出口嘅心底話'
+      ],
+      brainteaser: [
+        '講出3樣越洗越污糟嘅嘢', '講出3樣有頭有腳但唔識行路嘅嘢', '講出3樣只能夠入唔能夠出嘅嘢', '講出3樣冇生命但會「長大」或者「變高」嘅嘢',
+        '講出3樣越熱越愛出嚟嘅嘢', '講出3樣越凍越會變硬或者縮細嘅嘢', '講出3樣睇得見但摸唔到嘅嘢', '講出3樣摸得到但睇唔見嘅嘢',
+        '講出3樣冇嘴但會「講嘢」或者發出聲音嘅嘢', '講出3樣冇眼但會「流眼淚」嘅嘢', '講出3樣越切越長或者越剪越多嘅嘢', '講出3樣越擦越細或者越用越短嘅嘢',
+        '講出3樣企喺度同瞓低都係一樣高嘅嘢', '講出3樣永遠唔會濕水(或者落水唔會濕)嘅嘢', '講出3樣有牙但唔食嘢嘅嘢', '講出3樣有翼但唔識飛嘅嘢',
+        '講出3樣冇翼但飛得好高嘅嘢', '講出3樣有針但唔識縫衫嘅嘢', '講出3樣有心但唔會跳動嘅嘢', '講出3樣有面(臉)但冇五官嘅嘢',
+        '講出3樣越打越大或者越拍越響嘅嘢', '講出3樣只能夠向前行唔能夠向後退嘅嘢', '講出3樣每日都會「死」一次然後第二日又「復活」嘅嘢', '講出3樣裝滿咗嘢但重量反而變輕嘅嘢',
+        '講出3樣打破咗先至有用嘅嘢', '講出3個名字入面有「水」字但其實一滴水都冇嘅嘢', '講出3個名字入面有「虎」字但唔係老虎嘅動物或物品', '講出3個名字入面有「魚」字但唔係魚類嘅嘢',
+        '講出3個名字入面有「馬」字但唔識跑嘅嘢', '講出3個名字入面有「雞」字但唔識生蛋嘅嘢', '講出3個名字入面有「牛」字但唔係牛嘅嘢', '講出3個名字入面有「狗」字但唔會吠嘅嘢',
+        '講出3個名字入面有「花」字但唔係植物嘅嘢', '講出3個名字入面有「雲」字但唔喺天上嘅嘢', '講出3個名字入面有「金」字但唔係金屬嘅嘢', '講出3個名字入面有「火」字但唔會燙親人嘅嘢',
+        '講出3個名字入面有「電」字但唔使插電嘅嘢', '講出3個名字入面有「山」字但唔係真山嘅嘢', '講出3個名字入面有「海」字但冇海水嘅嘢', '講出3個名字入面有「瓜」字但唔係瓜果蔬菜嘅嘢',
+        '講出3個名字入面有「豆」字但唔食得嘅嘢', '講出3個名字入面有「餅」字但唔係食物嘅嘢', '講出3個名字入面有「包」字但唔食得嘅嘢', '講出3個名字入面有「車」字但唔係交通工具嘅嘢',
+        '講出3個名字入面有「人」字但唔係人類嘅嘢', '講出3個名字入面有「鬼」字但唔可怕嘅嘢', '講出3個名字入面有「神」字嘅日常物品或昆蟲', '講出3個名字入面有「王」字嘅動物或物品',
+        '講出3個廣東話裡面「有字冇音」或者日常極少寫出嚟嘅口語字', '講出3個疊字(AA式)嘅日常物品或動物名稱'
+      ],
+      english: [
+        '講出3個以字母S 開頭的英文單字 (Name 3 English words starting with S)',
+        '講出3個以字母K開頭的英文單字 (Name 3 English words starting with K)',
+        '講出3個以字母Z開頭的英文單字 (Name 3 English words starting with Z)',
+        '講出3個以字母Q開頭的英文單字 (Name 3 English words starting with Q)',
+        '講出3個以字母X開頭或包含X的英文單字 (Name 3 English words containing the letter X)',
+        '講出3個只有3個字母的英文單字 (Name 3 3-letter English words)',
+        '講出3個剛好4個字母的英文單字 (Name 3 4-letter English words)',
+        '講出3個長度超過10個字母的英文單字 (Name 3 English words with more than 10 letters)',
+        '講出3個不包含字母E的英文單字 (Name 3 English words without the letter E)',
+        '講出3個不包含字母A的英文單字 (Name 3 English words without the letter A)',
+        '講出3個含有雙重字母PP或LL的英文單字 (Name 3 words with double letters PP or LL)',
+        '講出3個以-tion 結尾的英文單字 (Name 3 words ending with -tion)',
+        '講出3個以-ing 結尾但「不是動詞」的英文單字 (Name 3 non-verb words ending with -ing)',
+        '講出3個以-ly 結尾的英文單字 (Name 3 words ending with -ly)',
+        '講出3個開頭和結尾都是同一個字母的英文單字 (Name 3 words starting and ending with the same letter)',
+        '講出3個順讀和倒讀都一樣(Palindromes)的英文單字 (Name 3 English palindromes)',
+        '講出3個包含 Silent Letter(不發音字母)的英文單字 (Name 3 words with a silent letter)',
+        '講出3個單數和複數完全同形的英文名詞 (Name 3 nouns with the same singular and plural form)',
+        '講出3個複數形式「不是加s或es」的英文名詞 (Name 3 irregular plural nouns)',
+        '講出3個過去式「不是加ed」的英文動詞 (Name 3 irregular past tense verbs)',
+        '講出3個以Un- 開頭表示否定意思的英文單字 (Name 3 words starting with Un-)',
+        '講出3個以Re-開頭表示「再次」意思的英文單字 (Name 3 words starting with Re-)',
+        '講出3個拼法完全一樣但意思不同的多義詞 (Name 3 English homonyms)',
+        '講出3個發音完全一樣但拼法不同的同音異義詞組 (Name 3 pairs of English homophones)',
+        '講出3個連母語人士都經常拼錯的英文單字 (Name 3 commonly misspelled English words)',
+        '講出3個常見的英文聊天縮寫 (Name 3 common English texting abbreviations)',
+        '講出3種用英文講「你好」或打招呼的方式 (Name 3 ways to say "Hello" in English)',
+        '講出3種用英文講「再見」的方式 (Name 3 ways to say "Goodbye" in English)',
+        '講出3種用英文講「謝謝」的方式 (Name 3 ways to say "Thank you" in English)',
+        '講出3種用英文講「對不起」或道歉的方式 (Name 3 ways to apologize in English)',
+        '講出3種用英文表達「我同意」的說法 (Name 3 ways to say "I agree" in English)',
+        '講出3種用英文表達「我不知道」的說法 (Name 3 ways to say "I don\'t know" in English)',
+        '講出3個形容一個人「好叻/好犀利」的英文潮語或單字 (Name 3 English slang words for "awesome")',
+        '講出3個形容一個人「好蠢/好搞笑」的英文單字 (Name 3 English words for "silly" or "stupid")',
+        '講出3個形容食物「好好味」的英文單字 (Name 3 English adjectives for "delicious")',
+        '講出3個形容食物「好難食」的英文單字 (Name 3 English adjectives for "disgusting")',
+        '講出3個形容天氣「好凍」的英文單字 (Name 3 English words for "very cold")',
+        '講出3個形容天氣「好熱」的英文單字 (Name 3 English words for "very hot")',
+        '講出3個形容心情「好開心」的英文單字 (Name 3 English synonyms for "happy")',
+        '講出3個形容心情「好嬲」的英文單字 (Name 3 English synonyms for "angry")'
+      ]
     };
 
-    // 動態擴充引擎：確保 7 大主題各自精準擁有 500 條不重複題目（合共 3,500 題）
-    const TOPIC_EXPANSION = {
-      party: {
-        tc: ['在「{A}」時會出現的經典物品', '適合在「{A}」播放的音樂或活動', '關於「{A}」最令人崩潰的瞬間', '「{A}」必備的三樣道具'],
-        sc: ['在“{A}”时会出现的三样经典物品', '适合在“{A}”播放的音乐或活动', '关于“{A}”最令人崩溃的瞬间', '“{A}”必备的三样道具'],
-        en: ['Name 3 classic items seen at a {A}', 'Name 3 activities perfect for a {A}', 'Name 3 funny fails that happen during a {A}', 'Name 3 must-have essentials for a {A}'],
-        nouns: {
-          tc: ['遊艇船河派對', '通宵露營', '萬聖節變裝舞會', '聖誕交換禮物局', '公司 Annual Dinner', '畢業謝師宴', '朋友喬遷入伙酒', '除夕倒數派對', '泳池派對', '桌遊通宵局', '生日驚喜派對', '酒吧 Happy Hour', '週末燒烤聚會', '跨年煙花派對', '主題 Cosplay 派對', '婚禮 After Party'],
-          sc: ['游艇派对', '通宵露营', '万圣节变装舞会', '圣诞交换礼物局', '公司年会', '毕业谢师宴', '朋友乔迁派对', '跨年倒数派对', '泳池派对', '桌游通宵局', '生日惊喜派对', '酒吧 Happy Hour', '周末烧烤聚会', '烟花观赏派对', '主题变装派对', '婚礼 After Party'],
-          en: ['yacht party', 'overnight camping trip', 'Halloween costume party', 'Christmas gift exchange', 'corporate annual dinner', 'graduation banquet', 'housewarming party', 'New Year countdown', 'pool party', 'late-night board game session', 'surprise birthday party', 'bar happy hour', 'weekend BBQ gathering', 'rooftop cocktail night', 'cosplay party', 'wedding after-party']
-        }
-      },
-      love: {
-        tc: ['在「{A}」中最容易令人心動的三個細節', '面對「{A}」時情侶常說的三句話', '處理「{A}」的三個高情商做法', '關於「{A}」的三個經典浪漫橋段'],
-        sc: ['在“{A}”中最容易令人心动的三个细节', '面对“{A}”时情侣常说的三句话', '处理“{A}”的三个高情商做法', '关于“{A}”的三个经典浪漫桥段'],
-        en: ['Name 3 heartwarming details during {A}', 'Name 3 things couples often say during {A}', 'Name 3 smart ways to handle {A}', 'Name 3 romantic clichés related to {A}'],
-        nouns: {
-          tc: ['第一次牽手', '雨中漫步', '機場送別', '深夜傾心事', '見對方父母', '同居生活', '冷戰和好', '驚喜生日會', '海邊看日落', '一齊去旅行', '暗戀表白', '紀念日晚餐', '生病照顧對方', '逛超市買餸煮飯', '凌晨講電話', '摩天輪約會'],
-          sc: ['第一次牵手', '雨中漫步', '机场送别', '深夜聊心事', '见对方父母', '同居生活', '冷战和好', '惊喜生日会', '海边看日落', '一起去旅行', '暗恋表白', '纪念日晚餐', '生病照顾对方', '逛超市做饭', '凌晨打电话', '摩天轮约会'],
-          en: ['holding hands for the first time', 'walking in the rain together', 'airport goodbyes', 'late-night heart-to-hearts', 'meeting the parents', 'moving in together', 'making up after a fight', 'a surprise birthday date', 'watching a sunset at the beach', 'a couples road trip', 'confessing a secret crush', 'an anniversary dinner', 'taking care of a sick partner', 'cooking dinner together', 'falling asleep on a call', 'a Ferris wheel date']
-        }
-      },
-      general: {
-        tc: ['與「{A}」相關的三個著名品牌或機構', '在「{A}」中常見的三種專業工具或設備', '關於「{A}」的三個世界著名城市或地點', '「{A}」領域的三項著名發明或成就'],
-        sc: ['与“{A}”相关的三个著名品牌或机构', '在“{A}”中常见的三种专业工具或设备', '关于“{A}”的三个世界著名城市或地点', '“{A}”领域的三项著名发明或成就'],
-        en: ['Name 3 famous brands or organizations in {A}', 'Name 3 tools or equipment used in {A}', 'Name 3 world-famous cities known for {A}', 'Name 3 major innovations in {A}'],
-        nouns: {
-          tc: ['現代建築', '航空航天', '咖啡文化', '世界足球', '古典音樂', '電影工業', '茶葉文化', '極限運動', '高速鐵路', '時尚設計', '海洋探索', '攝影藝術', '美食烹飪', '再生能源', '電子遊戲', '世界遺產'],
-          sc: ['现代建筑', '航空航天', '咖啡文化', '世界足球', '古典音乐', '电影工业', '茶叶文化', '极限运动', '高速铁路', '时尚设计', '海洋探索', '摄影艺术', '美食烹饪', '可再生能源', '电子游戏', '世界遗产'],
-          en: ['modern architecture', 'aerospace', 'coffee culture', 'world football', 'classical music', 'cinema history', 'tea culture', 'extreme sports', 'high-speed rail', 'fashion design', 'ocean exploration', 'photography', 'culinary arts', 'renewable energy', 'video gaming', 'UNESCO heritage']
-        }
-      },
-      kids: {
-        tc: ['在「{A}」裡看得到的三樣東西', '去「{A}」玩時必帶的三樣物品', '關於「{A}」的三個可愛動物或角色', '在「{A}」最常做的三個開心動作'],
-        sc: ['在“{A}”里看得到的三样东西', '去“{A}”玩时必带的三样物品', '关于“{A}”的三个可爱动物或角色', '在“{A}”最常做的三个开心动作'],
-        en: ['Name 3 things you can see at a {A}', 'Name 3 things to bring to a {A}', 'Name 3 cute animals or characters in a {A}', 'Name 3 fun activities to do at a {A}'],
-        nouns: {
-          tc: ['遊樂場', '沙灘', '動物園', '水族館', '超級市場', '生日會', '學校課室', '圖書館', '太空船', '魔法森林', '恐龍世界', '糖果屋', '消防局', '農場', '雪地公園', '玩具店'],
-          sc: ['游乐场', '沙滩', '动物园', '水族馆', '超市', '生日会', '学校教室', '图书馆', '太空船', '魔法森林', '恐龙世界', '糖果屋', '消防局', '农场', '雪地公园', '玩具店'],
-          en: ['playground', 'sandy beach', 'zoo', 'aquarium', 'supermarket', 'birthday party', 'classroom', 'library', 'spaceship', 'magic forest', 'dinosaur park', 'candy shop', 'fire station', 'farm', 'snow park', 'toy store']
-        }
-      },
-      academic_easy: {
-        tc: ['「{A}」學科中的三個基礎概念或名詞', '與「{A}」相關的三位歷史名人或學者', '「{A}」在日常生活中的三個實際應用', '學習「{A}」時必用的三種工具或圖表'],
-        sc: ['“{A}”学科中的三个基础概念或名词', '与“{A}”相关的三位历史名人或学者', '“{A}”在日常生活中的三个实际应用', '学习“{A}”时必用的三种工具或图表'],
-        en: ['Name 3 basic concepts in {A}', 'Name 3 famous figures in {A}', 'Name 3 everyday applications of {A}', 'Name 3 tools or charts used in {A}'],
-        nouns: {
-          tc: ['天文學', '地理學', '基礎物理', '基礎化學', '植物學', '動物學', '世界歷史', '古代文學', '音樂理論', '色彩學', '營養學', '氣象學', '考古學', '建築學', '心理學入門', '基礎經濟學'],
-          sc: ['天文学', '地理学', '基础物理', '基础化学', '植物学', '动物学', '世界历史', '古代文学', '音乐理论', '色彩学', '营养学', '气象学', '考古学', '建筑学', '心理学入门', '基础经济学'],
-          en: ['astronomy', 'geography', 'basic physics', 'basic chemistry', 'botany', 'zoology', 'world history', 'classical literature', 'music theory', 'color theory', 'nutrition', 'meteorology', 'archaeology', 'architecture', 'introductory psychology', 'basic economics']
-        }
-      },
-      academic_hard: {
-        tc: ['「{A}」領域中的三個高階定理、假說或模型', '「{A}」研究中最常使用的三種專業分析方法', '關於「{A}」的三個重要學術流派或理論框架', '「{A}」前沿研究中的三個核心術語'],
-        sc: ['“{A}”领域中的三个高阶定理、假说或模型', '“{A}”研究中最常用的三种专业分析方法', '关于“{A}”的三个重要学术流派或理论框架', '“{A}”前沿研究中的三个核心术语'],
-        en: ['Name 3 advanced theorems, hypotheses, or models in {A}', 'Name 3 analytical methods used in {A}', 'Name 3 major theoretical frameworks in {A}', 'Name 3 core technical terms in {A}'],
-        nouns: {
-          tc: ['量子場論', '分子生物學', '認知神經科學', '計量經濟學', '非線性動力學', '有機合成化學', '符號邏輯學', '比較憲法學', '天體物理學', '計算機演算法', '構造地質學', '行為博弈論', '結構語言學', '免疫病理學', '熱統計力學', '密碼學與資訊安全'],
-          sc: ['量子场论', '分子生物学', '认知神经科学', '计量经济学', '非线性动力学', '有机合成化学', '符号逻辑学', '比较宪法学', '天体物理学', '计算机算法', '构造地质学', '行为博弈论', '结构语言学', '免疫病理学', '热统计力学', '密码学与信息安全'],
-          en: ['quantum field theory', 'molecular biology', 'cognitive neuroscience', 'econometrics', 'nonlinear dynamics', 'organic synthesis', 'symbolic logic', 'comparative constitutional law', 'astrophysics', 'computer algorithms', 'structural geology', 'behavioral game theory', 'structural linguistics', 'immunopathology', 'statistical mechanics', 'cryptography']
-        }
-      },
-      english: {
-        en: [
-          'Name 3 English words starting with the letter "{A}"',
-          'Name 3 English verbs associated with "{A}"',
-          'Name 3 English adjectives that describe "{A}"',
-          'Name 3 English nouns commonly found in "{A}"'
-        ],
-        nouns: {
-          en: ['B', 'C', 'D', 'F', 'G', 'H', 'M', 'P', 'R', 'S', 'T', 'W', 'traveling', 'cooking', 'technology', 'nature']
-        }
-      }
-    };
-
-    function getQuestionFromBank(topicId, index, lang) {
-      const effectiveLang = topicId === 'english' ? 'en' : lang;
-      const baseList = QUESTION_BANKS[topicId][effectiveLang];
-      if (index < baseList.length) {
-        return baseList[index];
-      }
-
-      const offset = index - baseList.length;
-      const exp = TOPIC_EXPANSION[topicId];
-      const templates = exp[effectiveLang];
-      const nouns = exp.nouns[effectiveLang];
-
-      const tIdx = offset % templates.length;
-      const nIdx = Math.floor(offset / templates.length) % nouns.length;
-      const cycle = Math.floor(offset / (templates.length * nouns.length));
-
-      let question = templates[tIdx].replace('{A}', nouns[nIdx]);
-      if (cycle > 0) {
-        const suffixMap = {
-          tc: ['（不可與剛才重複）', '（限 5 秒內極速回答）', '（必須大聲清晰講出）', '（全場監督核實）', '（講錯一個即算輸）', '（考驗第一直覺反應）', '（越快講完越型）'],
-          sc: ['（不可与刚才重复）', '（限 5 秒内极速回答）', '（必须大声清晰说出）', '（全场监督核实）', '（说错一个就算输）', '（考验第一直觉反应）', '（越快说完越帅）'],
-          en: [' (No repeats!)', ' (Fast intuition only!)', ' (Say them loud and clear!)', ' (Group judges validity!)', ' (Zero hesitation allowed!)', ' (Beat the 5s buzzer!)', ' (Quick thinking required!)']
-        };
-        const suffixes = suffixMap[effectiveLang];
-        question += suffixes[(cycle - 1) % suffixes.length];
-      }
-      return question;
-    }
-
-    // 初始化頁面
     window.addEventListener('DOMContentLoaded', () => {
       setLanguage('tc');
       setPlayerCount(4);
